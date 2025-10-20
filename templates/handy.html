@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Handy Commands</title>
+  <style>
+    body { font-family: Arial; margin: 50px; background-color: #f4f4f4; }
+    h1, h2 { text-align: center; }
+    table { width: 80%; margin: 20px auto; border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+    th { background-color: #ddd; }
+    form { text-align: center; margin-top: 20px; }
+    input, select { margin: 5px; padding: 8px; }
+    button { padding: 8px 15px; margin: 5px; }
+    a { color: red; text-decoration: none; }
+    .filter-section { text-align: center; margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+  <h1>📝 Handy Commands</h1>
+
+  <div class="filter-section">
+    <form method="GET" action="/handy">
+      <label><strong>Filter by Category:</strong></label>
+      <select name="category">
+        <option value="">All Categories</option>
+        {% for cat in categories %}
+          <option value="{{ cat }}" {% if selected_category == cat %}selected{% endif %}>{{ cat }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit">Filter</button>
+    </form>
+  </div>
+
+  <table>
+    <tr>
+      <th>#</th>
+      <th>Category</th>
+      <th>Command</th>
+      <th>Description</th>
+      <th>Action</th>
+    </tr>
+    {% for cmd in commands %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td>{{ cmd.category }}</td>
+      <td><code>{{ cmd.command }}</code></td>
+      <td>{{ cmd.description }}</td>
+      <td><a href="/delete_command/{{ loop.index0 }}">Delete</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <form method="POST" action="/add_command">
+    <h2>Add New Command</h2>
+    <input type="text" name="command" placeholder="Enter command" required>
+    <input type="text" name="description" placeholder="Enter description" required>
+    <select name="category" required>
+      <option value="">Select Category</option>
+      {% for cat in categories %}
+        <option value="{{ cat }}">{{ cat }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit">Add Command</button>
+  </form>
+
+  <form method="POST" action="/add_category">
+    <h2>Manage Categories</h2>
+    <input type="text" name="new_category" placeholder="New category name" required>
+    <button type="submit">Add Category</button>
+  </form>
+
+  <div style="text-align:center; margin-top:20px;">
+    <h3>Existing Categories:</h3>
+    {% for cat in categories %}
+      <span style="margin-right:10px;">{{ cat }} (<a href="/delete_category/{{ cat }}">Delete</a>)</span>
+    {% endfor %}
+  </div>
+
+  <p style="text-align:center; margin-top:30px;"><a href="/">← Back to Home</a></p>
+</body>
+</html>

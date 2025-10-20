@@ -1,0 +1,46 @@
+\<!DOCTYPE html>
+<html>
+<head>
+  <title>My URLs</title>
+  <style>
+    body { font-family: Arial; margin: 50px; background-color: #f4f4f4; }
+    h1 { text-align: center; }
+    table { width: 90%; margin: 20px auto; border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+    th { background-color: #ddd; }
+    form { text-align: center; margin-top: 20px; }
+    input { margin: 5px; padding: 8px; width: 300px; }
+    button { padding: 8px 15px; margin: 5px; }
+    a { color: red; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <h1>🔗 My URLs</h1>
+
+  <table>
+    <tr>
+      <th>#</th>
+      <th>URL</th>
+      <th>Description</th>
+      <th>Action</th>
+    </tr>
+    {% for item in urls %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td><a href="{{ item.url }}" target="_blank">{{ item.url }}</a></td>
+      <td>{{ item.description }}</td>
+      <td><a href="/delete_url/{{ loop.index0 }}">Delete</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <form method="POST" action="/add_url">
+    <h2>Add New URL</h2>
+    <input type="text" name="url" placeholder="Enter URL" required>
+    <input type="text" name="description" placeholder="Description (what this URL is for)" required>
+    <button type="submit">Add URL</button>
+  </form>
+
+  <p style="text-align:center; margin-top:20px;"><a href="/">← Back to Home</a></p>
+</body>
+</html>
