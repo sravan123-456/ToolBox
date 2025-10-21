@@ -18,11 +18,8 @@ It provides a clean UI where you can **add, remove, and manage sub-URLs** for yo
 
 Build the image:
 docker build -t toolbox:latest .
-Run the container with volume for persistence:
-docker run -d -p 3000:3000 \
-  -v $(pwd)/data:/app/data \
-  --name toolbox \
-  toolbox:latest
+
+docker run -d -p 3000:3000 -v $(pwd)/data:/app/data --name toolbox toolbox:latest
 
 Open your browser:
 http://localhost:3000
